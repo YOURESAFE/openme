@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? 💙</title>
+    <style>
+        :root {
+            --soft-blue: #e3f2fd;
+            --romantic-blue: #90caf9;
+            --deep-blue: #1e88e5;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--soft-blue);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            max-width: 90%;
+            width: 400px;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .characters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .character {
+            width: 120px;
+            height: auto;
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        .koala { animation-delay: 0.5s; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            color: var(--deep-blue);
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-yes {
+            background-color: var(--romantic-blue);
+            color: white;
+        }
+
+        .btn-yes-ofc {
+            background-color: var(--deep-blue);
+            color: white;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        #confirmation {
+            display: none;
+            color: var(--deep-blue);
+            font-size: 1.5rem;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Sparkle/Heart Particles */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp 2s forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-card">
+        <div class="characters">
+            <img src="https://openclipart.org/image/400px/216447" alt="Deer" class="character deer">
+            <img src="https://openclipart.org/image/400px/11487" alt="Koala" class="character koala">
+        </div>
+        
+        <div id="ask-section">
+            <h1>Will you be my Valentine? 💙</h1>
+            <div class="buttons">
+                <button class="btn-yes" onclick="celebrate()">Yes</button>
+                <button class="btn-yes-ofc" onclick="celebrate()">Yes of course</button>
+            </div>
+        </div>
+
+        <div id="confirmation">
+            <h2>And YES, I will always be your Valentine 💙</h2>
+        </div>
+    </div>
+
+    <script>
+        function celebrate() {
+            // Hide the question, show the confirmation
+            document.getElementById('ask-section').style.display = 'none';
+            document.getElementById('confirmation').style.display = 'block';
+
+            // Create Sparkles/Hearts
+            for (let i = 0; i < 30; i++) {
+                createParticle();
+            }
+        }
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            // Randomly choose between a heart or a sparkle
+            const isHeart = Math.random() > 0.5;
+            particle.innerHTML = isHeart ? '💙' : '✨';
+            
+            // Random positioning
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.top = Math.random() * 100 + 'vh';
+            particle.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            
+            document.body.appendChild(particle);
+
+            // Remove after animation
+            setTimeout(() => {
+                particle.remove();
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
